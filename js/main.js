@@ -59,6 +59,22 @@
     return '<div class="empty-state">' + escapeHtml(message) + '</div>';
   }
 
+  /* Espaço reservado para fotos reais (preenchido depois em assets/images/) */
+  const IMG_ICON =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" ' +
+    'stroke-linecap="round" stroke-linejoin="round" style="width:30px;height:30px;opacity:.5;">' +
+    '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/>' +
+    '<path d="m21 17-4.5-4.5L7 20"/></svg>';
+
+  function imagePlaceholder(label) {
+    return (
+      '<div class="img-placeholder" role="img" aria-label="' + escapeHtml(label || 'Espaço reservado para imagem') + '">' +
+      IMG_ICON +
+      '<span>' + escapeHtml(label || 'Imagem') + '</span>' +
+      '</div>'
+    );
+  }
+
   /* ---------- Hero / Sobre ---------- */
   const heroTitle = document.querySelector('[data-site-name]');
   if (heroTitle) heroTitle.textContent = SITE.nomeCompleto;
@@ -116,8 +132,8 @@
   if (projetosGrid) {
     projetosGrid.innerHTML = PROJETOS.map((p) => {
       const img = p.imagem
-        ? '<img src="' + escapeHtml(p.imagem) + '" alt="' + escapeHtml(p.imagemAlt || p.nome) + '" loading="lazy">'
-        : '';
+        ? '<img src="assets/images/' + escapeHtml(p.imagem) + '" alt="' + escapeHtml(p.imagemAlt || p.nome) + '" loading="lazy">'
+        : imagePlaceholder('Foto do projeto');
       return (
         '<article class="project-card reveal">' +
         '<div class="card-image-wrap">' + img + '</div>' +
@@ -153,7 +169,7 @@
         '<p>' + escapeHtml(e.descricao) + '</p>' +
         resultado +
         '</div>' +
-        '<span class="event-badge">' + escapeHtml(e.categoria || '') + '</span>' +
+        (e.categoria ? '<span class="event-badge">' + escapeHtml(e.categoria) + '</span>' : '') +
         '</article>'
       );
     }).join('');
@@ -196,17 +212,30 @@
   function renderGallery(filter) {
     if (!galleryGrid) return;
     const itens = filter === 'todas' ? GALERIA : GALERIA.filter((g) => g.categoria === filter);
-    galleryGrid.innerHTML = itens.length
-      ? itens
-          .map(
-            (g, i) =>
-              '<figure class="gallery-item reveal visible" data-src="' + escapeHtml(g.src) + '" data-caption="' + escapeHtml(g.legenda || '') + '">' +
-              '<img src="' + escapeHtml(g.src) + '" alt="' + escapeHtml(g.legenda || 'Foto da equipe Red Wolves') + '" loading="lazy">' +
-              '<figcaption class="gallery-caption">' + escapeHtml(g.legenda || '') + '</figcaption>' +
-              '</figure>'
-          )
-          .join('')
-      : emptyState('Nenhuma foto nesta categoria ainda. Adicione imagens em js/data.js → GALERIA.');
+    if (!itens.length) {
+      // Espaços reservados por categoria enquanto não há fotos
+      const cats = filter === 'todas' ? Object.keys(GALERIA_CATEGORIAS) : [filter];
+      galleryGrid.innerHTML = cats
+        .map(
+          (cat) =>
+            '<figure class="gallery-item gallery-placeholder reveal visible">' +
+            '<div class="img-placeholder">' + IMG_ICON +
+            '<span>' + escapeHtml(GALERIA_CATEGORIAS[cat] || 'Fotos') + '</span>' +
+            '<small>em breve</small></div>' +
+            '</figure>'
+        )
+        .join('');
+      return;
+    }
+    galleryGrid.innerHTML = itens
+      .map(
+        (g) =>
+          '<figure class="gallery-item reveal visible" data-src="assets/images/' + escapeHtml(g.src) + '" data-caption="' + escapeHtml(g.legenda || '') + '">' +
+          '<img src="assets/images/' + escapeHtml(g.src) + '" alt="' + escapeHtml(g.legenda || 'Foto da equipe Red Wolves') + '" loading="lazy">' +
+          '<figcaption class="gallery-caption">' + escapeHtml(g.legenda || '') + '</figcaption>' +
+          '</figure>'
+      )
+      .join('');
 
     galleryGrid.querySelectorAll('.gallery-item').forEach((item) => {
       item.addEventListener('click', () => {
@@ -325,9 +354,14 @@
       if (descEl) descEl.textContent = p.descricao || '';
 
       const imgEl = document.querySelector('[data-projeto-imagem]');
-      if (imgEl && p.imagem) {
-        imgEl.src = p.imagem;
+      const phEl = document.querySelector('[data-projeto-placeholder]');
+      if (p.imagem && imgEl) {
+        imgEl.src = 'assets/images/' + p.imagem;
         imgEl.alt = p.imagemAlt || p.nome;
+        imgEl.style.display = '';
+        if (phEl) phEl.style.display = 'none';
+      } else if (phEl) {
+        phEl.style.display = '';
       }
 
       const extLink = document.querySelector('[data-projeto-link-externo]');

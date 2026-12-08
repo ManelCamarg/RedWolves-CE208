@@ -52,7 +52,7 @@ const AREAS = [
     descricao: 'Desenvolvimento de algoritmos e código para controlar robôs e sistemas.',
   },
   {
-    titulo: 'Eletrônica e Arduino',
+    titulo: 'Arduino e Eletrônica',
     descricao: 'Circuitos, sensores e controle de hardware com placas Arduino.',
   },
   {
@@ -64,30 +64,28 @@ const AREAS = [
     descricao: 'Projeto, montagem e testes de protótipos e soluções tecnológicas.',
   },
   {
-    titulo: 'Projetos Tecnológicos',
-    descricao: 'Desenvolvimento de soluções para problemas reais com tecnologia.',
+    titulo: 'Inteligência Artificial',
+    descricao: 'Exploração de IA aplicada a projetos, robótica e tecnologia.',
   },
   {
-    titulo: 'Inteligência Artificial e Tecnologia Assistiva',
-    descricao: 'Exploração de IA e tecnologias que auxiliam pessoas com deficiência.',
+    titulo: 'Projetos Tecnológicos',
+    descricao: 'Desenvolvimento de soluções para problemas reais com tecnologia.',
   },
   {
     titulo: 'Experimentação Científica',
     descricao: 'Atividades práticas de ciência, investigação e métodos experimentais.',
   },
   {
-    titulo: 'Foguetes',
+    titulo: 'Construção e Lançamento de Foguetes',
     descricao: 'Construção e lançamento de foguetes em eventos científicos.',
-  },
-  {
-    titulo: 'Competições',
-    descricao: 'Preparação e participação em olimpíadas e torneios de robótica.',
   },
 ];
 
 /* ---------- PROJETOS ----------
    Para adicionar um projeto, copie o objeto abaixo e ajuste os campos.
    slug: usado na URL da página (ex.: drol.html).
+   imagem: caminho do arquivo dentro de assets/images/projetos/
+           (deixe null para exibir o espaço reservado até adicionar a foto).
    Para projetos sem página própria, use linkExterno ou deixe vazio. */
 const PROJETOS = [
   {
@@ -100,7 +98,7 @@ const PROJETOS = [
       'O D.R.O.L. é um projeto da equipe Red Wolves. Acompanhe nesta página a ' +
       'evolução do projeto: objetivo, funcionamento, tecnologias utilizadas ' +
       'e marcos do desenvolvimento.',
-    imagem: 'foto.jpg',
+    imagem: null,
     imagemAlt: 'Projeto D.R.O.L. — Red Wolves',
     linkExterno: 'https://manelcamarg.github.io/D.R.O.L/',
     linkExternoTexto: 'Visitar site do projeto',
@@ -124,7 +122,7 @@ const EVENTOS = [
     descricao:
       'Participação na OBR na modalidade presencial, com robôs montados ' +
       'usando SPIKE e peças de LEGO.',
-    imagem: 'foto2.jpg',
+    imagem: null,
     resultado: null,
   },
   {
@@ -133,7 +131,7 @@ const EVENTOS = [
     categoria: 'Ensino Médio',
     descricao:
       'Participação na OBR com robôs desenvolvidos em Arduino.',
-    imagem: 'foto.jpg',
+    imagem: null,
     resultado: null,
   },
   {
@@ -143,7 +141,7 @@ const EVENTOS = [
     descricao:
       'Participação na modalidade virtual da OBR, programando o robô no ' +
       'ambiente de simulação SBotics.',
-    imagem: 'foto.jpg',
+    imagem: null,
     resultado: null,
   },
   {
@@ -214,8 +212,10 @@ const TRAJETORIA = [
 /* ---------- GALERIA ----------
    categoria: 'competicoes' | 'projetos' | 'treinamentos' | 'eventos' |
               'foguetes' | 'equipe' | 'outros'
+   Enquanto a galeria estiver vazia, a seção exibe espaços reservados
+   organizados por categoria.
    Para adicionar fotos, copie o objeto e informe o caminho do arquivo
-   dentro da pasta do site (ex.: 'fotos/obr-2025.jpg'). */
+   dentro de assets/images/galeria/ (ex.: 'galeria/obr-2025.jpg'). */
 const GALERIA_CATEGORIAS = {
   competicoes: 'Competições',
   projetos: 'Projetos',
@@ -226,18 +226,7 @@ const GALERIA_CATEGORIAS = {
   outros: 'Outros',
 };
 
-const GALERIA = [
-  {
-    src: 'foto.jpg',
-    legenda: 'Equipe Red Wolves — atividade de robótica',
-    categoria: 'equipe',
-  },
-  {
-    src: 'foto2.jpg',
-    legenda: 'Equipe Red Wolves — atividade de robótica',
-    categoria: 'equipe',
-  },
-];
+const GALERIA = [];
 
 /* ---------- EQUIPE ----------
    Adicione integrantes conforme as novas turmas assumirem a equipe.
