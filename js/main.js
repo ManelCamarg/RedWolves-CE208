@@ -127,6 +127,33 @@
     observeReveals();
   }
 
+  /* ---------- Projeto em destaque ---------- */
+  const destaqueWrap = document.querySelector('[data-destaque]');
+  if (destaqueWrap) {
+    const p = PROJETOS.find((item) => item.destaque);
+    if (p) {
+      const img = p.imagem
+        ? '<img src="assets/images/' + escapeHtml(p.imagem) + '" alt="' + escapeHtml(p.imagemAlt || p.nome) + '" loading="lazy">'
+        : imagePlaceholder('Foto do projeto');
+      destaqueWrap.innerHTML =
+        '<article class="featured-project reveal">' +
+        '<div class="featured-visual">' + img + '</div>' +
+        '<div class="featured-body">' +
+        '<span class="project-status">Projeto em destaque</span>' +
+        '<h3>' + escapeHtml(p.nome) + '</h3>' +
+        '<p>' + escapeHtml(p.resumo || p.descricao || '') + '</p>' +
+        '<div class="featured-actions">' +
+        (p.linkExterno
+          ? '<a class="btn btn-primary" href="' + escapeHtml(p.linkExterno) + '" target="_blank" rel="noopener noreferrer">Conhecer o projeto</a>'
+          : '') +
+        '<a class="link-more" href="' + escapeHtml(p.slug) + '.html">Ver detalhes do projeto &rarr;</a>' +
+        '</div>' +
+        '</div>' +
+        '</article>';
+      observeReveals();
+    }
+  }
+
   /* ---------- Projetos (cards na home) ---------- */
   const projetosGrid = document.querySelector('[data-projetos]');
   if (projetosGrid) {
@@ -142,8 +169,9 @@
         '<h3>' + escapeHtml(p.nome) + '</h3>' +
         '<p>' + escapeHtml(p.resumo || p.descricao || '') + '</p>' +
         '<div class="card-footer">' +
-        '<a class="link-more" href="' + escapeHtml(p.slug) + '.html">Ver projeto &rarr;</a>' +
-        (p.linkExterno ? '<a class="link-more" href="' + escapeHtml(p.linkExterno) + '" target="_blank" rel="noopener">Site do projeto</a>' : '') +
+        (p.linkExterno
+          ? '<a class="btn btn-primary btn-sm" href="' + escapeHtml(p.linkExterno) + '" target="_blank" rel="noopener noreferrer">Conhecer o projeto</a>'
+          : '<a class="link-more" href="' + escapeHtml(p.slug) + '.html">Ver detalhes &rarr;</a>') +
         '</div>' +
         '</div>' +
         '</article>'

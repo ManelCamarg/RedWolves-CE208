@@ -91,6 +91,7 @@ const PROJETOS = [
   {
     slug: 'drol',
     nome: 'D.R.O.L.',
+    destaque: true,
     status: 'Em desenvolvimento',
     resumo:
       'Projeto desenvolvido pela Red Wolves, com apresentação na Faculdade SESI, em São Paulo.',
@@ -101,7 +102,7 @@ const PROJETOS = [
     imagem: null,
     imagemAlt: 'Projeto D.R.O.L. — Red Wolves',
     linkExterno: 'https://manelcamarg.github.io/D.R.O.L/',
-    linkExternoTexto: 'Visitar site do projeto',
+    linkExternoTexto: 'Acessar site oficial do D.R.O.L.',
     objetivo: 'A definir — descrever aqui o problema que o projeto busca solucionar.',
     comoFunciona: 'A definir — explicar aqui o funcionamento do projeto.',
     tecnologias: [], // ex.: ['Arduino', 'Python', 'Sensores']
