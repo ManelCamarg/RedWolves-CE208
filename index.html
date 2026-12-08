@@ -3,116 +3,232 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Red Wolves — Equipe de Robótica. Projetos e modalidades da Olimpíada Brasileira de Robótica (OBR)." />
-  <link rel="stylesheet" href="style.css" />
   <title>Red Wolves — Equipe de Robótica</title>
+  <meta name="description" content="Portal oficial da Red Wolves, equipe de robótica. Ciência, tecnologia, engenharia e inovação. Projetos, competições e trajetória na OBR." />
+  <meta name="theme-color" content="#0B0B0D" />
+  <meta property="og:title" content="Red Wolves — Equipe de Robótica" />
+  <meta property="og:description" content="Ciência. Tecnologia. Engenharia. Inovação. Portal oficial da equipe de robótica Red Wolves." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐺</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
 
+  <!-- ================= NAVBAR ================= -->
   <nav class="navbar">
     <div class="nav-inner">
-      <a href="index.html" class="brand">RED<span>WOLVES</span></a>
+      <a href="index.html" class="brand"><span class="wolf-mark">RED</span> WOLVES</a>
+      <button class="nav-toggle" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
       <ul class="nav-links">
         <li><a href="#inicio">Início</a></li>
         <li><a href="#sobre">Sobre</a></li>
-        <li><a href="#equipes">Equipes</a></li>
+        <li><a href="#atividades">O Que Fazemos</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#competicoes">Competições</a></li>
+        <li><a href="#trajetoria">Trajetória</a></li>
+        <li><a href="#galeria">Galeria</a></li>
+        <li><a href="#equipe">Equipe</a></li>
         <li><a href="#contato">Contato</a></li>
       </ul>
     </div>
   </nav>
 
-  <header id="inicio" class="hero">
-    <div class="hero-content">
-      <p class="hero-kicker">Equipe de Robótica</p>
-      <h1>RED WOLVES</h1>
-      <p class="hero-subtitle">Rumo à OBR — Olimpíada Brasileira de Robótica</p>
-      <a href="#equipes" class="btn-primary">Conheça as equipes</a>
+  <!-- ================= HERO / INÍCIO ================= -->
+  <header class="hero" id="inicio">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="eyebrow">Equipe de Robótica</span>
+        <h1 data-site-name>RED WOLVES</h1>
+        <p class="hero-tagline" data-site-tagline></p>
+        <p class="hero-desc" data-site-desc></p>
+        <div class="hero-actions">
+          <a href="#projetos" class="btn btn-primary">Nossos Projetos</a>
+          <a href="#competicoes" class="btn btn-outline">Competições</a>
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="photo-frame">
+          <img src="foto2.jpg" alt="Equipe Red Wolves em atividade de robótica" />
+        </div>
+        <div class="photo-badge">Olimpíada Brasileira de Robótica</div>
+      </div>
     </div>
-    <div class="hero-glow"></div>
   </header>
 
   <main>
-    <section id="sobre">
-      <h2>Sobre a Equipe</h2>
-      <p class="about-text">
-        A <strong>Red Wolves</strong> é uma equipe de robótica formada por estudantes dedicados
-        que desenvolvem projetos durante as aulas, com o objetivo de participar e se destacar
-        na Olimpíada Brasileira de Robótica (OBR). Unimos conhecimento, criatividade e
-        trabalho em equipe para criar robôs capazes de competir em qualquer torneio de robótica.
-      </p>
-      <div class="stats">
-        <div class="stat">
-          <span class="stat-number">3</span>
-          <span class="stat-label">Modalidades</span>
+
+    <!-- ================= SOBRE ================= -->
+    <section class="section" id="sobre">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Quem somos</span>
+          <h2>Sobre a Red Wolves</h2>
         </div>
-        <div class="stat">
-          <span class="stat-number">OBR</span>
-          <span class="stat-label">Competição</span>
-        </div>
-        <div class="stat">
-          <span class="stat-number">100%</span>
-          <span class="stat-label">Dedicação</span>
+        <div class="about-grid">
+          <div class="about-image reveal">
+            <img src="foto.jpg" alt="Estudantes da equipe Red Wolves" loading="lazy" />
+          </div>
+          <div class="reveal">
+            <div data-sobre-textos></div>
+            <div class="values-list" data-sobre-valores></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="equipes">
-      <h2>Nossas Equipes</h2>
-      <p class="section-subtitle">Três modalidades, um mesmo objetivo: inovar e competir.</p>
-      <div class="projects-grid">
-        <article class="project-card">
-          <div class="card-image-wrap">
-            <img src="./foto.jpg" alt="Equipe OBR Virtual" class="project-image" />
-          </div>
-          <div class="project-content">
-            <span class="card-tag">Virtual</span>
-            <h3 class="project-title">Equipe OBR Virtual</h3>
-            <p class="project-description">
-              A modalidade virtual da OBR equivale ao segue-linha da OBR presencial,
-              mas acontece no computador, em ambiente de simulação.
-            </p>
-            <a href="virtual.html" class="card-link">Saiba mais &rarr;</a>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <div class="card-image-wrap">
-            <img src="./foto2.jpg" alt="Equipe OBR com Spike e LEGO" class="project-image" />
-          </div>
-          <div class="project-content">
-            <span class="card-tag">Presencial</span>
-            <h3 class="project-title">Equipe OBR — Spike</h3>
-            <p class="project-description">
-              Modalidade presencial da OBR, com robôs montados usando Spike e peças de LEGO,
-              desenvolvidos para os desafios da competição.
-            </p>
-            <a href="Rob%C3%B4s.html" class="card-link">Saiba mais &rarr;</a>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <div class="card-image-wrap">
-            <img src="./foto.jpg" alt="Equipe OBR Arduino" class="project-image" />
-          </div>
-          <div class="project-content">
-            <span class="card-tag">Arduino</span>
-            <h3 class="project-title">Equipe OBR — Arduino</h3>
-            <p class="project-description">
-              Robôs desenvolvidos com Arduino, unindo eletrônica, programação e mecânica
-              para superar os desafios da competição.
-            </p>
-            <a href="Rob%C3%B4s.html" class="card-link">Saiba mais &rarr;</a>
-          </div>
-        </article>
+    <!-- ================= O QUE FAZEMOS ================= -->
+    <section class="section section-alt" id="atividades">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Áreas de atuação</span>
+          <h2>O Que Fazemos</h2>
+          <p class="section-subtitle">
+            Da programação à engenharia, a Red Wolves explora diferentes áreas da
+            ciência e da tecnologia.
+          </p>
+        </div>
+        <div class="card-grid" data-areas></div>
       </div>
     </section>
+
+    <!-- ================= PROJETOS ================= -->
+    <section class="section" id="projetos">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Projetos</span>
+          <h2>Projetos da Equipe</h2>
+          <p class="section-subtitle">
+            Projetos desenvolvidos pelos estudantes da Red Wolves, da ideia à
+            apresentação.
+          </p>
+        </div>
+        <div class="card-grid" data-projetos></div>
+      </div>
+    </section>
+
+    <!-- ================= COMPETIÇÕES E EVENTOS ================= -->
+    <section class="section section-alt" id="competicoes">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Competições e eventos</span>
+          <h2>Onde a Red Wolves atua</h2>
+          <p class="section-subtitle">
+            Competições, apresentações e atividades científicas da equipe.
+          </p>
+        </div>
+        <div class="timeline-cards" data-eventos></div>
+      </div>
+    </section>
+
+    <!-- ================= TRAJETÓRIA ================= -->
+    <section class="section" id="trajetoria">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Nossa história</span>
+          <h2>Nossa Trajetória</h2>
+          <p class="section-subtitle">
+            A Red Wolves é construída por gerações de estudantes. Esta linha do
+            tempo registra nossa evolução — e continua aberta para o futuro.
+          </p>
+        </div>
+        <div data-trajetoria></div>
+      </div>
+    </section>
+
+    <!-- ================= GALERIA ================= -->
+    <section class="section section-alt" id="galeria">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Registros</span>
+          <h2>Galeria</h2>
+          <p class="section-subtitle">
+            Momentos da equipe: competições, projetos, treinamentos e eventos.
+          </p>
+        </div>
+        <div class="gallery-filters reveal" data-gallery-filters></div>
+        <div class="gallery-grid" data-gallery></div>
+      </div>
+    </section>
+
+    <!-- ================= EQUIPE ================= -->
+    <section class="section" id="equipe">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">As pessoas por trás</span>
+          <h2>Nossa Equipe</h2>
+          <p class="section-subtitle">
+            A Red Wolves é feita de estudantes e professores que colaboram,
+            aprendem e constroem juntos. Novas turmas, novas histórias.
+          </p>
+        </div>
+        <div class="member-grid" data-equipe></div>
+      </div>
+    </section>
+
+    <!-- ================= CONTATO ================= -->
+    <section class="section section-alt" id="contato">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Contato</span>
+          <h2>Fale com a Red Wolves</h2>
+          <p class="section-subtitle">
+            Canais oficiais de contato da equipe e da instituição.
+          </p>
+        </div>
+        <div class="contact-grid" data-contato></div>
+      </div>
+    </section>
+
   </main>
 
-  <footer id="contato">
-    <p class="footer-brand">RED WOLVES</p>
-    <p>&copy; 2025 Red Wolves — Equipe de Robótica | Todos os direitos reservados</p>
-    <p class="footer-note">Feito com dedicação por estudantes, para estudantes.</p>
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand"><span class="wolf-mark">RED</span> WOLVES</a>
+          <p>
+            Equipe de robótica formada por estudantes. Ciência, tecnologia,
+            engenharia e inovação — construindo soluções e transformando
+            conhecimento em tecnologia.
+          </p>
+        </div>
+        <div>
+          <h4>Seções</h4>
+          <ul class="footer-links">
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#atividades">O Que Fazemos</a></li>
+            <li><a href="#projetos">Projetos</a></li>
+            <li><a href="#trajetoria">Trajetória</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Projeto</h4>
+          <ul class="footer-links">
+            <li><a href="drol.html">D.R.O.L.</a></li>
+            <li><a href="#competicoes">Competições</a></li>
+            <li><a href="#galeria">Galeria</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2025 Red Wolves — Equipe de Robótica. Todos os direitos reservados.</span>
+        <span>Feito por estudantes, para estudantes.</span>
+      </div>
+    </div>
   </footer>
 
+  <!-- ================= LIGHTBOX ================= -->
+  <div class="lightbox" data-lightbox aria-hidden="true">
+    <button class="lightbox-close" aria-label="Fechar">&times;</button>
+    <img src="" alt="" />
+    <p class="lightbox-caption"></p>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>

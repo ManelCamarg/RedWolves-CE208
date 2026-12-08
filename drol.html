@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>D.R.O.L. — Red Wolves</title>
+  <meta name="description" content="D.R.O.L. — projeto desenvolvido pela equipe de robótica Red Wolves. Objetivo, funcionamento, tecnologias e marcos do desenvolvimento." />
+  <meta name="theme-color" content="#0B0B0D" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand"><span class="wolf-mark">RED</span> WOLVES</a>
+      <button class="nav-toggle" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html#inicio">Início</a></li>
+        <li><a href="index.html#sobre">Sobre</a></li>
+        <li><a href="index.html#atividades">O Que Fazemos</a></li>
+        <li><a href="index.html#projetos">Projetos</a></li>
+        <li><a href="index.html#competicoes">Competições</a></li>
+        <li><a href="index.html#trajetoria">Trajetória</a></li>
+        <li><a href="index.html#galeria">Galeria</a></li>
+        <li><a href="index.html#equipe">Equipe</a></li>
+        <li><a href="index.html#contato">Contato</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ================= CABEÇALHO DO PROJETO ================= -->
+  <header class="page-hero" id="inicio">
+    <div class="container">
+      <p class="breadcrumb"><a href="index.html">Início</a> &rsaquo; <a href="index.html#projetos">Projetos</a> &rsaquo; <span data-projeto-nome>D.R.O.L.</span></p>
+      <span class="eyebrow" data-projeto-status>Projeto</span>
+      <h1 data-projeto-nome>D.R.O.L.</h1>
+      <p class="section-subtitle" data-projeto-resumo style="margin-top:0.75rem;"></p>
+      <div style="margin-top:1.5rem; display:flex; gap:1rem; flex-wrap:wrap;">
+        <a href="index.html#projetos" class="btn btn-outline">&larr; Voltar aos projetos</a>
+        <a href="#" class="btn btn-primary" data-projeto-link-externo target="_blank" rel="noopener" style="display:none;"><span>Visitar site do projeto</span> &nearr;</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container detail-grid">
+
+        <!-- Coluna principal -->
+        <div>
+          <div class="detail-image">
+            <img src="foto.jpg" alt="Projeto D.R.O.L." data-projeto-imagem />
+          </div>
+
+          <span class="eyebrow">Sobre o projeto</span>
+          <h2 style="margin-bottom:1rem;">O que é o D.R.O.L.?</h2>
+          <p class="section-subtitle" data-projeto-descricao style="margin-bottom:2.5rem;"></p>
+
+          <div class="card reveal" style="margin-bottom:2rem;">
+            <h3 style="margin-bottom:1rem;">Objetivo</h3>
+            <p data-projeto-objetivo></p>
+          </div>
+
+          <div class="card reveal" style="margin-bottom:2rem;">
+            <h3 style="margin-bottom:1rem;">Como funciona</h3>
+            <p data-projeto-funciona></p>
+          </div>
+
+          <div class="card reveal" style="margin-bottom:2rem;">
+            <h3 style="margin-bottom:1rem;">Tecnologias utilizadas</h3>
+            <div class="tech-tags" data-projeto-tecnologias></div>
+          </div>
+
+          <div class="card reveal" style="margin-bottom:2rem;">
+            <h3 style="margin-bottom:1rem;">Etapas de desenvolvimento</h3>
+            <div data-projeto-etapas></div>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <aside>
+          <div class="sidebar-card" style="margin-bottom:1.5rem;">
+            <h3>Apresentações e eventos</h3>
+            <div data-projeto-eventos></div>
+          </div>
+          <div class="sidebar-card">
+            <h3>Site do projeto</h3>
+            <p class="text-muted" style="font-size:0.9rem; margin-bottom:1rem;">
+              Acompanhe o projeto em detalhes no site oficial do D.R.O.L.
+            </p>
+            <a href="https://manelcamarg.github.io/D.R.O.L/" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%; text-align:center;">Abrir site do projeto &nearr;</a>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none; padding-top:0;">
+        <span>&copy; 2025 Red Wolves — Equipe de Robótica. Todos os direitos reservados.</span>
+        <span><a href="index.html" style="color:var(--red); text-decoration:none;">Voltar ao início</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
